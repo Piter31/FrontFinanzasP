@@ -31,6 +31,13 @@ export function BenefitsSection() {
           </Reveal>
         ))}
       </div>
+      <Reveal>
+        <p className="mt-20 text-center text-xl text-zinc-400 dark:text-zinc-500">
+          ¿Tenés una sugerencia?<br />
+          Contanos desde el buzón de sugerencias dentro
+          de la app.
+        </p>
+      </Reveal>
     </Section>
   );
 }

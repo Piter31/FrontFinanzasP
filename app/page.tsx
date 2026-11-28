@@ -28,7 +28,7 @@ export default function LandingPage() {
           <ComparisonTable />
           <BannerOfertaInline />
           <BenefitsSection />
-          <RoadmapSection />
+          {/* <RoadmapSection /> */}
           {/* <Testimonials /> */}
           <Faq />
           <BannerOfertaInline />
