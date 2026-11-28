@@ -81,8 +81,8 @@ export function LandingFooter() {
         </div>
 
         <div className="border-t border-zinc-200 py-6 text-center text-xs text-zinc-400 dark:border-zinc-800">
-          © {new Date().getFullYear()} FinanzasP (V 1.1) — Organizá tus finanzas
-          personales.
+          © {new Date().getFullYear()} FinanzasP(Version 2.0) — Finanzas
+          Personales.
         </div>
       </div>
     </footer>
