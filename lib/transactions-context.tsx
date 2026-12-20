@@ -10,6 +10,7 @@ import {
   type ReactNode,
 } from "react";
 import { api, ApiError } from "./api";
+import { trackEvent } from "./analytics";
 import { useAuth } from "./auth-context";
 import type { Transaction } from "./types";
 
@@ -66,6 +67,11 @@ export function TransactionsProvider({ children }: { children: ReactNode }) {
         });
         setTransactions((prev) => [created, ...prev]);
         setDataVersion((v) => v + 1);
+        // Sin monto ni descripción: son datos financieros privados.
+        trackEvent("add_transaction", {
+          transaction_type: created.tipo,
+          category: created.categoria,
+        });
       } catch (err) {
         if (err instanceof ApiError && err.status === 401) logout();
         throw err;
