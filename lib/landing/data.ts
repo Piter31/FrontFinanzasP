@@ -168,7 +168,7 @@ export function checkoutHref(plan: PlanId, period: BillingPeriod): string {
  */
 export const launchOffer = {
   /** Fin de la oferta (lanzamiento 6 oct 2026 + 6 meses). */
-  endsAt: "2026-11-30T23:59:59-03:00",
+  endsAt: "2026-12-31T23:59:59-03:00",
   ctaHref: "/#planes",
 } as const;
 

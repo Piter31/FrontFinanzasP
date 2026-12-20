@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { CircleCheck, Clock, LoaderCircle, LogIn } from "lucide-react";
 import { api } from "@/lib/api";
+import { consumePendingPurchase, trackEvent } from "@/lib/analytics";
 import { useAuth } from "@/lib/auth-context";
 import { PLAN_LABELS, type Plan, type SubscriptionStatus } from "@/lib/plans";
 
@@ -45,6 +46,18 @@ export default function SuscripcionResultadoPage() {
         });
         if (cancelado) return;
         if (me.effectiveStatus === "ACTIVE") {
+          // Métricas: la compra se consume una sola vez (recargar no duplica;
+          // además GA4 descarta compras repetidas con el mismo transaction_id).
+          const compra = consumePendingPurchase();
+          if (compra) {
+            trackEvent("purchase", {
+              transaction_id: compra.transactionId,
+              plan: compra.plan,
+              billing_cycle: compra.billingCycle,
+              value: compra.value,
+              currency: compra.currency,
+            });
+          }
           setPlan(me.plan);
           setState("activa");
           return;

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { GoogleTagManager } from "@next/third-parties/google";
 import { AppShell } from "@/components/app-shell";
+import { GTM_ID } from "@/lib/analytics";
 
 const seoTitle = "FinanzasP — Organizá tus Finanzas Personales";
 const seoDescription =
@@ -37,6 +39,8 @@ export default function RootLayout({
 }) {
   return (
     <html lang="es" className="dark" suppressHydrationWarning>
+      {/* Métricas: solo GTM. GA4 se configura dentro de GTM (docs/metricas.md). */}
+      {GTM_ID && <GoogleTagManager gtmId={GTM_ID} />}
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>

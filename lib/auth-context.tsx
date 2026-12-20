@@ -10,6 +10,7 @@ import {
   type ReactNode,
 } from "react";
 import { api } from "./api";
+import { setAnalyticsUser, trackEvent } from "./analytics";
 import type { Plan, SubscriptionStatus } from "./plans";
 
 export interface AuthUser {
@@ -75,6 +76,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       .finally(() => setLoading(false));
   }, []);
 
+  // Métricas: asocia los eventos al ID interno del usuario (o lo limpia).
+  const userId = user?.id ?? null;
+  useEffect(() => {
+    if (loading) return;
+    setAnalyticsUser(userId);
+  }, [userId, loading]);
+
   const saveSession = useCallback((res: AuthResponse) => {
     localStorage.setItem(TOKEN_KEY, res.accessToken);
     setToken(res.accessToken);
@@ -88,6 +96,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         body: JSON.stringify({ email, password }),
       });
       saveSession(res);
+      trackEvent("login", { method: "email" });
     },
     [saveSession],
   );
@@ -110,6 +119,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         body: JSON.stringify({ email, code }),
       });
       saveSession(res);
+      // La cuenta recién existe al verificar el correo: ahí cuenta el registro.
+      trackEvent("sign_up", { method: "email" });
     },
     [saveSession],
   );
