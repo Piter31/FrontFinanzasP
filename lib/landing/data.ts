@@ -506,7 +506,7 @@ export const faqItems: FaqItem[] = [
   {
     question: "¿El plan Básico tiene costo?",
     answer:
-      "Es gratis durante los primeros 10 días. Cuando termina la prueba, continuar con el plan Básico cuesta US$2,90/mes (o US$29,00/año).",
+      "Es gratis durante los primeros 7 días. Cuando termina la prueba, continuar con el plan Básico cuesta US$2,90/mes (o US$29,00/año).",
   },
   {
     question: "¿Puedo cambiar de plan?",
