@@ -72,7 +72,7 @@ export const pricingPlans: PricingPlan[] = [
     tagline: "Todo lo esencial para empezar a ordenar tus finanzas.",
     price: { monthly: 0, yearly: 0 },
     trialDays: 7,
-    priceAfterTrial: { monthly: 2.77, yearly: 27.7 },
+    priceAfterTrial: { monthly: 2.90, yearly: 29.0 },
     ctaLabel: "Empezar gratis",
     features: [
       { label: "Registro y acceso a tu cuenta", availability: "available" },
