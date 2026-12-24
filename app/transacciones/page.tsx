@@ -105,7 +105,14 @@ function TransaccionesPageInner() {
                   )}
                 </span>
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-medium">{t.categoria}</p>
+                  <p className="flex items-center gap-2 truncate text-sm font-medium">
+                    {t.categoria}
+                    {t.fijo && (
+                      <span className="rounded-full bg-zinc-100 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-zinc-500 dark:bg-zinc-800 dark:text-zinc-400">
+                        Fijo
+                      </span>
+                    )}
+                  </p>
                   <p className="truncate text-xs text-zinc-500 dark:text-zinc-400">
                     {t.descripcion ? `${t.descripcion} · ` : ""}
                     {formatDate(t.fecha)}

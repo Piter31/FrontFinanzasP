@@ -8,6 +8,8 @@ export interface Transaction {
   /** Fecha local en formato ISO: yyyy-mm-dd */
   fecha: string;
   descripcion?: string;
+  /** true si es un gasto fijo del mes (luz, agua, gas, internet…) */
+  fijo?: boolean;
 }
 
 export interface BudgetStatus {
