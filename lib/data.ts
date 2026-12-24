@@ -14,3 +14,16 @@ export const CATEGORIAS_INGRESO = [
   "Inversiones",
   "Otros",
 ];
+
+/** Conceptos sugeridos para la pestaña "Gastos fijos". */
+export const CONCEPTOS_FIJOS = [
+  "Luz",
+  "Agua",
+  "Gas",
+  "Internet",
+  "Teléfono",
+  "Alquiler",
+  "Expensas",
+  "Streaming",
+  "Seguro",
+];
