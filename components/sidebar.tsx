@@ -6,6 +6,7 @@ import {
   ArrowLeftRight,
   LayoutDashboard,
   LogOut,
+  Receipt,
   Settings,
   Shield,
   Wallet,
@@ -15,6 +16,7 @@ import { useAuth } from "@/lib/auth-context";
 const NAV = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { href: "/transacciones", label: "Transacciones", icon: ArrowLeftRight },
+  { href: "/gastos-fijos", label: "Gastos fijos", icon: Receipt },
   { href: "/configuraciones", label: "Configuraciones", icon: Settings },
 ];
 
