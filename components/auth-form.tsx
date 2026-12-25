@@ -203,8 +203,8 @@ export function AuthForm({ mode }: { mode: "login" | "registro" }) {
         </p>
         <p className="text-center text-sm text-zinc-500 dark:text-zinc-400">
             {isLogin
-              ? "Versión Beta 0.9"
-              : "Versión Beta 0.9"}
+              ? "Versión 2.0"
+              : "Versión 2.0"}
           </p>
       </div>
     </div>
