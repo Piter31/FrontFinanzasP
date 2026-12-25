@@ -68,7 +68,7 @@ export default function DashboardPage() {
             <span className="text-sm text-zinc-500 dark:text-zinc-400">
                 de: {user?.name}
             </span>
-            <GemIcon className="size-4" />
+            {/* <GemIcon className="size-4" /> */}
           </div>
           <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
             Resumen de tus finanzas personales
